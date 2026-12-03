@@ -36,7 +36,7 @@ requirements.txt
    ```
 2. Colocar los datos de la encuesta en `data/raw/` (no incluidos en el repositorio).
 3. Ejecutar los scripts de `src/` en orden.
-4. Instalar [Quarto](https://quarto.org) y generar el informe con `quarto render`.
+4. Abrir `informe.qmd` en RStudio y presionar Render (o usar `quarto render` si Quarto ya está instalado).
 
 ## Privacidad
 
