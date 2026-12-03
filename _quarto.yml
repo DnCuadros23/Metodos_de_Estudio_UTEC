@@ -1,0 +1,15 @@
+project:
+  type: default
+  render:
+    - informe.qmd
+  output-dir: docs
+
+lang: es
+
+format:
+  html:
+    toc: true
+    toc-title: Contenido
+    number-sections: true
+    theme: cosmo
+    embed-resources: false

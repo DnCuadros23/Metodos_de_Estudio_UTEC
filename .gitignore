@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.idea/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Datos (privacidad: solo resultados agregados)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Quarto
+_site/
+*_files/
+.quarto/
+/.quarto/

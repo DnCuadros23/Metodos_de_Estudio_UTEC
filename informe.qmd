@@ -1,0 +1,80 @@
+---
+title: "Métodos de estudio y notas en estudiantes de UTEC"
+author: "Denilson Cuadros Villegas"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: false
+---
+
+# 1. Motivación
+
+Como estudiante de UTEC, he visto en mi experiencia y en la de mis compañeros que muchas veces estudiamos sin saber qué técnica funciona mejor para cada tipo de curso. Esto pesa aún más en los cursos candado, donde aprobar depende de pocas evaluaciones y desaprobar retrasa los cursos siguientes. Este proyecto nace de querer responder con datos reales una pregunta que todos nos hacemos: ¿cómo conviene estudiar cada curso? Los resultados pueden servir sobre todo a quienes recién ingresan o aún buscan su forma de estudiar.
+
+# 2. Introducción
+
+## 2.1 Relevancia
+
+Muchos estudiantes eligen cómo estudiar por costumbre o intuición, y descubren qué les funcionaba recién después de un mal resultado. La psicología educativa sí ha evaluado técnicas de estudio (Dunlosky et al., 2013), pero esa evidencia está dispersa, casi siempre en inglés, y no considera el contexto de una universidad peruana de ingeniería ni el uso actual de la IA.
+
+Este estudio aporta datos propios de estudiantes de UTEC, compara cursos candado y no candado, y distingue tipos de curso (programación, ciencias, humanidades). Los resultados se publicarán de forma abierta y agregada, para que estudiantes, en especial los de primeros ciclos, y docentes los usen como referencia.
+
+## 2.2 Planificación
+
+<!-- PENDIENTE -->
+
+# 3. Objetivos
+
+## 3.1 Objetivo general
+
+Analizar la relación entre los métodos de estudio que usan los estudiantes de UTEC y sus notas finales, según el tipo de curso (candado o no candado; programación, ciencias o humanidades), a partir de una encuesta propia, para ofrecer recomendaciones basadas en datos.
+
+## 3.2 Objetivos específicos
+
+1. Describir qué métodos de estudio usan con más frecuencia los estudiantes de UTEC, en general y por tipo de curso.
+2. Comparar el uso de métodos entre cursos candado y no candado, y entre cursos de programación, ciencias y humanidades.
+3. Estimar la asociación entre cada método y la nota final, controlando por horas de estudio, asistencia y anticipación al examen.
+4. Evaluar si el método que el estudiante marca como principal coincide con lo que describe con sus palabras.
+
+# 4. Datos
+
+## 4.1 Población
+
+<!-- PENDIENTE -->
+
+## 4.2 Tipo de muestreo
+
+<!-- PENDIENTE -->
+
+## 4.3 Variables y justificación
+
+<!-- PENDIENTE -->
+
+## 4.4 Tratamiento de los datos
+
+<!-- PENDIENTE -->
+
+# 5. Limpieza
+
+<!-- PENDIENTE -->
+
+# 6. Análisis descriptivo
+
+<!-- PENDIENTE -->
+
+# 7. Análisis probabilístico
+
+<!-- PENDIENTE -->
+
+# 8. Modelo de regresión
+
+<!-- PENDIENTE -->
+
+# 9. Conclusiones y limitaciones
+
+<!-- PENDIENTE -->
+
+# 10. Referencias
+
+Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. *Psychological Science in the Public Interest, 14*(1), 4–58. <https://doi.org/10.1177/1529100612453266>
