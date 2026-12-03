@@ -41,19 +41,78 @@ Analizar la relación entre los métodos de estudio que usan los estudiantes de 
 
 ## 4.1 Población
 
-<!-- PENDIENTE -->
+La población objetivo son los **estudiantes de pregrado de UTEC, de 2.º ciclo en adelante y de cualquier carrera**, que hayan llevado al menos un curso en el ciclo de referencia y ya conozcan su nota final. Se excluye a los estudiantes de 1.er ciclo porque todavía no tienen un ciclo anterior sobre el cual responder.
+
+Se distinguen dos niveles:
+
+- **Unidad de observación:** el estudiante. Cada envío del formulario es un estudiante.
+- **Unidad de análisis:** la combinación **estudiante × curso**. Cada estudiante reporta entre 1 y 4 cursos, así que cada respuesta genera entre 1 y 4 filas en la base de datos.
+
+El tamaño de la población (total de estudiantes de UTEC por carrera y ciclo) está **PENDIENTE** de obtener de una fuente oficial. Ese dato es necesario para comparar la muestra con la población.
 
 ## 4.2 Tipo de muestreo
 
-<!-- PENDIENTE -->
+El muestreo es **no probabilístico, por conveniencia, con difusión tipo bola de nieve**. La encuesta se comparte en grupos de estudiantes y con delegados, y se pide a quienes responden que la reenvíen.
+
+Este tipo de muestreo tiene dos consecuencias que se asumen desde el inicio:
+
+1. **Los resultados describen a quienes respondieron, no a toda UTEC.** No se calculan márgenes de error poblacionales.
+2. **Hay riesgo de sesgo de autoselección:** suelen responder más los estudiantes con mejores hábitos o más interés en el tema. Tener más respuestas mejora la precisión, pero no corrige este sesgo.
+
+Para acotarlo, se reporta el perfil de la muestra (carrera, ciclo y rango de promedio) y, si se obtienen datos oficiales, se compara con la población.
+
+**Meta:** al menos **300 estudiantes**, lo que equivale a unas 600–900 filas estudiante × curso.
 
 ## 4.3 Variables y justificación
 
-<!-- PENDIENTE -->
+| Variable | Rol | Tipo | Por qué se incluye | Fuente |
+|---|---|---|---|---|
+| `nota_final` | Respuesta (Y) | Numérica, 0–20 | Es el resultado que se quiere explicar. Es autorreportada: las notas autorreportadas suelen correlacionar alto con las reales, pero con sesgo hacia arriba, sobre todo en estudiantes de notas bajas. | Kuncel, Credé y Thomas (2005) |
+| `m_*` (14 métodos) | Explicativa principal | Binarias 0/1 | Son el objeto del estudio. Ver tabla 4.3.1. | Ver tabla 4.3.1 |
+| `metodo_principal` | Explicativa | Categórica | Identifica el método dominante cuando el estudiante marca varios. | — |
+| `candado` | Moderadora | Sí / No / No sé | Permite comparar si los métodos se asocian distinto a la nota cuando el curso tiene más consecuencias. | Definición propia (UTEC) |
+| `tipo_curso` | Moderadora | Categórica (asignada en la limpieza) | Distingue programación, ciencias y humanidades, porque cada tipo de curso exige habilidades distintas. | Definición propia; categorías PENDIENTES |
+| `horas_semana` | Control | Ordinal (5 niveles) | Estudiar más horas puede subir la nota por sí solo. Si no se controla, ese efecto se atribuiría al método. | Credé y Kuncel (2008) |
+| `asistencia` | Control | Ordinal (5 niveles) | La asistencia es uno de los predictores más fuertes de la nota en la universidad. | Credé, Roch y Kieszczynka (2010) |
+| `inicio_estudio` | Control | Ordinal (5 niveles) | Mide la postergación. Postergar se asocia a peores notas, y además se cruza con la repetición espaciada. | Kim y Seo (2015); Cepeda et al. (2006) |
+| `primera_vez` | Control | Binaria | Quien repite un curso ya conoce el contenido y puede estudiarlo de otra forma. | — |
+| `aprendizaje_percibido` | Respuesta secundaria | Ordinal 1–5 | Permite contrastar la percepción con la nota. La sensación de aprender puede diferir del aprendizaje real. | Deslauriers et al. (2019) |
+| `texto_libre` | Insumo del objetivo 4 | Texto | Permite comparar lo que el estudiante marca con lo que describe. | — |
+| `carrera`, `ciclo` | Perfil | Categórica / ordinal | Describen la muestra y permiten compararla con la población. | — |
+| `promedio_rango` | Solo perfil | Ordinal | **No** se usa como control: el promedio ya incluye las notas que se quieren explicar, lo que generaría un problema de circularidad. | — |
+| `organizacion_tiempo` | Perfil | Casillas | Pomodoro y horarios organizan el tiempo, no la forma de aprender, por eso van aparte. | — |
+| `curso` | Identificador | Texto (se normaliza) | Agrupa filas y permite asignar `candado` y `tipo_curso`. | — |
+
+### 4.3.1 Los 14 métodos y su respaldo
+
+La revisión de Dunlosky et al. (2013) evaluó 10 técnicas de estudio. Esta encuesta usa 14 categorías: algunas corresponden directamente a esa revisión, otras se respaldan en otras fuentes, y las demás son **categorías propias** que se incluyen porque son comunes entre estudiantes, aunque no tengan una evaluación equivalente.
+
+| Código | Método | Respaldo |
+|---|---|---|
+| `m_recuerdo` | Recuerdo activo | Dunlosky et al. (2013): práctica con pruebas, utilidad alta |
+| `m_practica` | Ejercicios o exámenes pasados | Dunlosky et al. (2013): práctica con pruebas, utilidad alta |
+| `m_flashcards` | Flashcards | Dunlosky et al. (2013): forma de práctica con pruebas |
+| `m_espaciada` | Estudio distribuido | Dunlosky et al. (2013): práctica distribuida, utilidad alta; Cepeda et al. (2006) |
+| `m_intercalada` | Práctica intercalada | Dunlosky et al. (2013): utilidad moderada |
+| `m_resumen` | Resúmenes | Dunlosky et al. (2013): utilidad baja |
+| `m_subrayado` | Subrayado | Dunlosky et al. (2013): utilidad baja |
+| `m_relectura` | Relectura | Dunlosky et al. (2013): utilidad baja |
+| `m_feynman` | Explicar con tus palabras o a otros | Dunlosky et al. (2013): autoexplicación; Fiorella y Mayer (2013, 2014): aprender enseñando |
+| `m_mapas` | Mapas mentales o esquemas | Nesbit y Adesope (2006) |
+| `m_grupo` | Estudio con compañeros | Springer, Stanne y Donovan (1999) |
+| `m_ia` | Pedirle a una IA que explique o pregunte | Bastani et al. (2025): sin restricciones, la IA mejoró el desempeño mientras estaba disponible, pero empeoró el aprendizaje después |
+| `m_videos` | Videos o tutoriales | **Categoría propia** |
+| `m_ultimo` | Casi no estudió o solo la noche antes | Contraste de la práctica distribuida (Cepeda et al., 2006) |
 
 ## 4.4 Tratamiento de los datos
 
-<!-- PENDIENTE -->
+- **Anonimato:** no se pide nombre, correo ni código de alumno.
+- **Consentimiento:** la primera pregunta pide aceptar. Si el estudiante no acepta, la encuesta termina.
+- **Almacenamiento:** las respuestas individuales se guardan solo de forma local y **no se publican**. El repositorio contiene código y resultados agregados.
+- **Publicación:** solo resultados agregados. No se reporta ningún grupo con menos de 5 personas, para evitar que alguien pueda ser identificado por su combinación de carrera, ciclo y curso.
+- **Reestructuración:** el formulario entrega una fila por estudiante con hasta 4 bloques de curso. Se transforma a una fila por estudiante × curso.
+- **Variables derivadas:** `candado` se asigna con una lista oficial de cursos cuando sea posible (y se usa la respuesta del estudiante solo si no hay lista). `tipo_curso` se asigna con una regla documentada según el nombre del curso.
+- **Piloto:** las primeras respuestas se usan como piloto para probar el formulario y el código, y no entran en el análisis final.
 
 # 5. Limpieza
 
@@ -77,4 +136,26 @@ Analizar la relación entre los métodos de estudio que usan los estudiantes de 
 
 # 10. Referencias
 
+Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., & Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. *Proceedings of the National Academy of Sciences, 122*(26), e2422633122. https://doi.org/10.1073/pnas.2422633122
+
+Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354–380.
+
+Credé, M., & Kuncel, N. R. (2008). Study habits, skills, and attitudes: The third pillar supporting collegiate academic performance. *Perspectives on Psychological Science, 3*, 425–453.
+
+Credé, M., Roch, S. G., & Kieszczynka, U. M. (2010). Class attendance in college: A meta-analytic review of the relationship of class attendance with grades and student characteristics. *Review of Educational Research, 80*(2), 272–295. https://doi.org/10.3102/0034654310362998
+
+Deslauriers, L., McCarty, L. S., Miller, K., Callaghan, K., & Kestin, G. (2019). Measuring actual learning versus feeling of learning in response to being actively engaged in the classroom. *Proceedings of the National Academy of Sciences, 116*(39), 19251–19257. https://doi.org/10.1073/pnas.1821936116
+
 Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. *Psychological Science in the Public Interest, 14*(1), 4–58. <https://doi.org/10.1177/1529100612453266>
+
+Fiorella, L., & Mayer, R. E. (2013). The relative benefits of learning by teaching and teaching expectancy. *Contemporary Educational Psychology, 38*(4), 281–288.
+
+Fiorella, L., & Mayer, R. E. (2014). Role of expectations and explanations in learning by teaching. *Contemporary Educational Psychology, 39*(2), 75–85.
+
+Kim, K. R., & Seo, E. H. (2015). The relationship between procrastination and academic performance: A meta-analysis. *Personality and Individual Differences, 82*, 26–33.
+
+Kuncel, N. R., Credé, M., & Thomas, L. L. (2005). The validity of self-reported grade point averages, class ranks, and test scores: A meta-analysis and review of the literature. *Review of Educational Research, 75*(1), 63–82.
+
+Nesbit, J. C., & Adesope, O. O. (2006). Learning with concept and knowledge maps: A meta-analysis. *Review of Educational Research, 76*(3), 413–448.
+
+Springer, L., Stanne, M. E., & Donovan, S. S. (1999). Effects of small-group learning on undergraduates in science, mathematics, engineering, and technology: A meta-analysis. *Review of Educational Research, 69*(1), 21–51.

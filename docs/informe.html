@@ -2188,7 +2188,10 @@ vertical-align: -.125em;
   <ul class="collapse">
   <li><a href="#población" id="toc-población" class="nav-link" data-scroll-target="#población">4.1 Población</a></li>
   <li><a href="#tipo-de-muestreo" id="toc-tipo-de-muestreo" class="nav-link" data-scroll-target="#tipo-de-muestreo">4.2 Tipo de muestreo</a></li>
-  <li><a href="#variables-y-justificación" id="toc-variables-y-justificación" class="nav-link" data-scroll-target="#variables-y-justificación">4.3 Variables y justificación</a></li>
+  <li><a href="#variables-y-justificación" id="toc-variables-y-justificación" class="nav-link" data-scroll-target="#variables-y-justificación">4.3 Variables y justificación</a>
+  <ul class="collapse">
+  <li><a href="#los-14-métodos-y-su-respaldo" id="toc-los-14-métodos-y-su-respaldo" class="nav-link" data-scroll-target="#los-14-métodos-y-su-respaldo">4.3.1 Los 14 métodos y su respaldo</a></li>
+  </ul></li>
   <li><a href="#tratamiento-de-los-datos" id="toc-tratamiento-de-los-datos" class="nav-link" data-scroll-target="#tratamiento-de-los-datos">4.4 Tratamiento de los datos</a></li>
   </ul></li>
   <li><a href="#limpieza" id="toc-limpieza" class="nav-link" data-scroll-target="#limpieza">5. Limpieza</a></li>
@@ -2263,19 +2266,254 @@ vertical-align: -.125em;
 <h1>4. Datos</h1>
 <section id="población" class="level2">
 <h2 class="anchored" data-anchor-id="población">4.1 Población</h2>
-<!-- PENDIENTE -->
+<p>La población objetivo son los <strong>estudiantes de pregrado de UTEC, de 2.º ciclo en adelante y de cualquier carrera</strong>, que hayan llevado al menos un curso en el ciclo de referencia y ya conozcan su nota final. Se excluye a los estudiantes de 1.er ciclo porque todavía no tienen un ciclo anterior sobre el cual responder.</p>
+<p>Se distinguen dos niveles:</p>
+<ul>
+<li><strong>Unidad de observación:</strong> el estudiante. Cada envío del formulario es un estudiante.</li>
+<li><strong>Unidad de análisis:</strong> la combinación <strong>estudiante × curso</strong>. Cada estudiante reporta entre 1 y 4 cursos, así que cada respuesta genera entre 1 y 4 filas en la base de datos.</li>
+</ul>
+<p>El tamaño de la población (total de estudiantes de UTEC por carrera y ciclo) está <strong>PENDIENTE</strong> de obtener de una fuente oficial. Ese dato es necesario para comparar la muestra con la población.</p>
 </section>
 <section id="tipo-de-muestreo" class="level2">
 <h2 class="anchored" data-anchor-id="tipo-de-muestreo">4.2 Tipo de muestreo</h2>
-<!-- PENDIENTE -->
+<p>El muestreo es <strong>no probabilístico, por conveniencia, con difusión tipo bola de nieve</strong>. La encuesta se comparte en grupos de estudiantes y con delegados, y se pide a quienes responden que la reenvíen.</p>
+<p>Este tipo de muestreo tiene dos consecuencias que se asumen desde el inicio:</p>
+<ol type="1">
+<li><strong>Los resultados describen a quienes respondieron, no a toda UTEC.</strong> No se calculan márgenes de error poblacionales.</li>
+<li><strong>Hay riesgo de sesgo de autoselección:</strong> suelen responder más los estudiantes con mejores hábitos o más interés en el tema. Tener más respuestas mejora la precisión, pero no corrige este sesgo.</li>
+</ol>
+<p>Para acotarlo, se reporta el perfil de la muestra (carrera, ciclo y rango de promedio) y, si se obtienen datos oficiales, se compara con la población.</p>
+<p><strong>Meta:</strong> al menos <strong>300 estudiantes</strong>, lo que equivale a unas 600–900 filas estudiante × curso.</p>
 </section>
 <section id="variables-y-justificación" class="level2">
 <h2 class="anchored" data-anchor-id="variables-y-justificación">4.3 Variables y justificación</h2>
-<!-- PENDIENTE -->
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Rol</th>
+<th>Tipo</th>
+<th>Por qué se incluye</th>
+<th>Fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>nota_final</code></td>
+<td>Respuesta (Y)</td>
+<td>Numérica, 0–20</td>
+<td>Es el resultado que se quiere explicar. Es autorreportada: las notas autorreportadas suelen correlacionar alto con las reales, pero con sesgo hacia arriba, sobre todo en estudiantes de notas bajas.</td>
+<td>Kuncel, Credé y Thomas (2005)</td>
+</tr>
+<tr class="even">
+<td><code>m_*</code> (14 métodos)</td>
+<td>Explicativa principal</td>
+<td>Binarias 0/1</td>
+<td>Son el objeto del estudio. Ver tabla 4.3.1.</td>
+<td>Ver tabla 4.3.1</td>
+</tr>
+<tr class="odd">
+<td><code>metodo_principal</code></td>
+<td>Explicativa</td>
+<td>Categórica</td>
+<td>Identifica el método dominante cuando el estudiante marca varios.</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>candado</code></td>
+<td>Moderadora</td>
+<td>Sí / No / No sé</td>
+<td>Permite comparar si los métodos se asocian distinto a la nota cuando el curso tiene más consecuencias.</td>
+<td>Definición propia (UTEC)</td>
+</tr>
+<tr class="odd">
+<td><code>tipo_curso</code></td>
+<td>Moderadora</td>
+<td>Categórica (asignada en la limpieza)</td>
+<td>Distingue programación, ciencias y humanidades, porque cada tipo de curso exige habilidades distintas.</td>
+<td>Definición propia; categorías PENDIENTES</td>
+</tr>
+<tr class="even">
+<td><code>horas_semana</code></td>
+<td>Control</td>
+<td>Ordinal (5 niveles)</td>
+<td>Estudiar más horas puede subir la nota por sí solo. Si no se controla, ese efecto se atribuiría al método.</td>
+<td>Credé y Kuncel (2008)</td>
+</tr>
+<tr class="odd">
+<td><code>asistencia</code></td>
+<td>Control</td>
+<td>Ordinal (5 niveles)</td>
+<td>La asistencia es uno de los predictores más fuertes de la nota en la universidad.</td>
+<td>Credé, Roch y Kieszczynka (2010)</td>
+</tr>
+<tr class="even">
+<td><code>inicio_estudio</code></td>
+<td>Control</td>
+<td>Ordinal (5 niveles)</td>
+<td>Mide la postergación. Postergar se asocia a peores notas, y además se cruza con la repetición espaciada.</td>
+<td>Kim y Seo (2015); Cepeda et al. (2006)</td>
+</tr>
+<tr class="odd">
+<td><code>primera_vez</code></td>
+<td>Control</td>
+<td>Binaria</td>
+<td>Quien repite un curso ya conoce el contenido y puede estudiarlo de otra forma.</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>aprendizaje_percibido</code></td>
+<td>Respuesta secundaria</td>
+<td>Ordinal 1–5</td>
+<td>Permite contrastar la percepción con la nota. La sensación de aprender puede diferir del aprendizaje real.</td>
+<td>Deslauriers et al. (2019)</td>
+</tr>
+<tr class="odd">
+<td><code>texto_libre</code></td>
+<td>Insumo del objetivo 4</td>
+<td>Texto</td>
+<td>Permite comparar lo que el estudiante marca con lo que describe.</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>carrera</code>, <code>ciclo</code></td>
+<td>Perfil</td>
+<td>Categórica / ordinal</td>
+<td>Describen la muestra y permiten compararla con la población.</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>promedio_rango</code></td>
+<td>Solo perfil</td>
+<td>Ordinal</td>
+<td><strong>No</strong> se usa como control: el promedio ya incluye las notas que se quieren explicar, lo que generaría un problema de circularidad.</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>organizacion_tiempo</code></td>
+<td>Perfil</td>
+<td>Casillas</td>
+<td>Pomodoro y horarios organizan el tiempo, no la forma de aprender, por eso van aparte.</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>curso</code></td>
+<td>Identificador</td>
+<td>Texto (se normaliza)</td>
+<td>Agrupa filas y permite asignar <code>candado</code> y <code>tipo_curso</code>.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<section id="los-14-métodos-y-su-respaldo" class="level3">
+<h3 class="anchored" data-anchor-id="los-14-métodos-y-su-respaldo">4.3.1 Los 14 métodos y su respaldo</h3>
+<p>La revisión de Dunlosky et al. (2013) evaluó 10 técnicas de estudio. Esta encuesta usa 14 categorías: algunas corresponden directamente a esa revisión, otras se respaldan en otras fuentes, y las demás son <strong>categorías propias</strong> que se incluyen porque son comunes entre estudiantes, aunque no tengan una evaluación equivalente.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Método</th>
+<th>Respaldo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>m_recuerdo</code></td>
+<td>Recuerdo activo</td>
+<td>Dunlosky et al. (2013): práctica con pruebas, utilidad alta</td>
+</tr>
+<tr class="even">
+<td><code>m_practica</code></td>
+<td>Ejercicios o exámenes pasados</td>
+<td>Dunlosky et al. (2013): práctica con pruebas, utilidad alta</td>
+</tr>
+<tr class="odd">
+<td><code>m_flashcards</code></td>
+<td>Flashcards</td>
+<td>Dunlosky et al. (2013): forma de práctica con pruebas</td>
+</tr>
+<tr class="even">
+<td><code>m_espaciada</code></td>
+<td>Estudio distribuido</td>
+<td>Dunlosky et al. (2013): práctica distribuida, utilidad alta; Cepeda et al. (2006)</td>
+</tr>
+<tr class="odd">
+<td><code>m_intercalada</code></td>
+<td>Práctica intercalada</td>
+<td>Dunlosky et al. (2013): utilidad moderada</td>
+</tr>
+<tr class="even">
+<td><code>m_resumen</code></td>
+<td>Resúmenes</td>
+<td>Dunlosky et al. (2013): utilidad baja</td>
+</tr>
+<tr class="odd">
+<td><code>m_subrayado</code></td>
+<td>Subrayado</td>
+<td>Dunlosky et al. (2013): utilidad baja</td>
+</tr>
+<tr class="even">
+<td><code>m_relectura</code></td>
+<td>Relectura</td>
+<td>Dunlosky et al. (2013): utilidad baja</td>
+</tr>
+<tr class="odd">
+<td><code>m_feynman</code></td>
+<td>Explicar con tus palabras o a otros</td>
+<td>Dunlosky et al. (2013): autoexplicación; Fiorella y Mayer (2013, 2014): aprender enseñando</td>
+</tr>
+<tr class="even">
+<td><code>m_mapas</code></td>
+<td>Mapas mentales o esquemas</td>
+<td>Nesbit y Adesope (2006)</td>
+</tr>
+<tr class="odd">
+<td><code>m_grupo</code></td>
+<td>Estudio con compañeros</td>
+<td>Springer, Stanne y Donovan (1999)</td>
+</tr>
+<tr class="even">
+<td><code>m_ia</code></td>
+<td>Pedirle a una IA que explique o pregunte</td>
+<td>Bastani et al. (2025): sin restricciones, la IA mejoró el desempeño mientras estaba disponible, pero empeoró el aprendizaje después</td>
+</tr>
+<tr class="odd">
+<td><code>m_videos</code></td>
+<td>Videos o tutoriales</td>
+<td><strong>Categoría propia</strong></td>
+</tr>
+<tr class="even">
+<td><code>m_ultimo</code></td>
+<td>Casi no estudió o solo la noche antes</td>
+<td>Contraste de la práctica distribuida (Cepeda et al., 2006)</td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 <section id="tratamiento-de-los-datos" class="level2">
 <h2 class="anchored" data-anchor-id="tratamiento-de-los-datos">4.4 Tratamiento de los datos</h2>
-<!-- PENDIENTE -->
+<ul>
+<li><strong>Anonimato:</strong> no se pide nombre, correo ni código de alumno.</li>
+<li><strong>Consentimiento:</strong> la primera pregunta pide aceptar. Si el estudiante no acepta, la encuesta termina.</li>
+<li><strong>Almacenamiento:</strong> las respuestas individuales se guardan solo de forma local y <strong>no se publican</strong>. El repositorio contiene código y resultados agregados.</li>
+<li><strong>Publicación:</strong> solo resultados agregados. No se reporta ningún grupo con menos de 5 personas, para evitar que alguien pueda ser identificado por su combinación de carrera, ciclo y curso.</li>
+<li><strong>Reestructuración:</strong> el formulario entrega una fila por estudiante con hasta 4 bloques de curso. Se transforma a una fila por estudiante × curso.</li>
+<li><strong>Variables derivadas:</strong> <code>candado</code> se asigna con una lista oficial de cursos cuando sea posible (y se usa la respuesta del estudiante solo si no hay lista). <code>tipo_curso</code> se asigna con una regla documentada según el nombre del curso.</li>
+<li><strong>Piloto:</strong> las primeras respuestas se usan como piloto para probar el formulario y el código, y no entran en el análisis final.</li>
+</ul>
 </section>
 </section>
 <section id="limpieza" class="level1">
@@ -2300,7 +2538,18 @@ vertical-align: -.125em;
 </section>
 <section id="referencias" class="level1">
 <h1>10. Referencias</h1>
+<p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>Proceedings of the National Academy of Sciences, 122</em>(26), e2422633122. https://doi.org/10.1073/pnas.2422633122</p>
+<p>Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <em>Psychological Bulletin, 132</em>(3), 354–380.</p>
+<p>Credé, M., &amp; Kuncel, N. R. (2008). Study habits, skills, and attitudes: The third pillar supporting collegiate academic performance. <em>Perspectives on Psychological Science, 3</em>, 425–453.</p>
+<p>Credé, M., Roch, S. G., &amp; Kieszczynka, U. M. (2010). Class attendance in college: A meta-analytic review of the relationship of class attendance with grades and student characteristics. <em>Review of Educational Research, 80</em>(2), 272–295. https://doi.org/10.3102/0034654310362998</p>
+<p>Deslauriers, L., McCarty, L. S., Miller, K., Callaghan, K., &amp; Kestin, G. (2019). Measuring actual learning versus feeling of learning in response to being actively engaged in the classroom. <em>Proceedings of the National Academy of Sciences, 116</em>(39), 19251–19257. https://doi.org/10.1073/pnas.1821936116</p>
 <p>Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., &amp; Willingham, D. T. (2013). Improving students’ learning with effective learning techniques: Promising directions from cognitive and educational psychology. <em>Psychological Science in the Public Interest, 14</em>(1), 4–58. <a href="https://doi.org/10.1177/1529100612453266" class="uri">https://doi.org/10.1177/1529100612453266</a></p>
+<p>Fiorella, L., &amp; Mayer, R. E. (2013). The relative benefits of learning by teaching and teaching expectancy. <em>Contemporary Educational Psychology, 38</em>(4), 281–288.</p>
+<p>Fiorella, L., &amp; Mayer, R. E. (2014). Role of expectations and explanations in learning by teaching. <em>Contemporary Educational Psychology, 39</em>(2), 75–85.</p>
+<p>Kim, K. R., &amp; Seo, E. H. (2015). The relationship between procrastination and academic performance: A meta-analysis. <em>Personality and Individual Differences, 82</em>, 26–33.</p>
+<p>Kuncel, N. R., Credé, M., &amp; Thomas, L. L. (2005). The validity of self-reported grade point averages, class ranks, and test scores: A meta-analysis and review of the literature. <em>Review of Educational Research, 75</em>(1), 63–82.</p>
+<p>Nesbit, J. C., &amp; Adesope, O. O. (2006). Learning with concept and knowledge maps: A meta-analysis. <em>Review of Educational Research, 76</em>(3), 413–448.</p>
+<p>Springer, L., Stanne, M. E., &amp; Donovan, S. S. (1999). Effects of small-group learning on undergraduates in science, mathematics, engineering, and technology: A meta-analysis. <em>Review of Educational Research, 69</em>(1), 21–51.</p>
 </section>
 
 </main>
