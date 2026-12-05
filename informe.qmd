@@ -22,7 +22,7 @@ Este estudio aporta datos propios de estudiantes de UTEC, compara cursos candado
 
 ## 2.2 Planificación
 
-<!-- PENDIENTE -->
+El estudio se organiza en cuatro etapas. (1) Diseño y piloto (oct.–dic. 2026): formulario, prueba con las primeras respuestas y código de limpieza. (2) Recolección (dic. 2026 – 31 de enero de 2027): difusión por grupos de estudiantes, delegados y profesores, en dos fases, una en vacaciones y otra durante el ciclo de verano, revisando cada semana qué carreras están sub-representadas. (3) Análisis (febrero de 2027): limpieza, análisis descriptivo, análisis probabilístico, regresión y clasificación del texto libre. (4) Difusión de resultados: publicación del informe y de resultados agregados para los participantes.
 
 # 3. Objetivos
 
@@ -44,6 +44,8 @@ Se trabaja con un nivel de significancia de α = 0.05. Los métodos se agrupan s
 - **Activos:** recuerdo activo, ejercicios o exámenes pasados, estudio distribuido, flashcards, práctica intercalada y explicar con tus palabras.
 - **Pasivos:** relectura, subrayado, resúmenes y videos.
 - **Otros:** mapas mentales, estudio en grupo, IA y "solo la noche antes". Se analizan de forma exploratoria, sin hipótesis.
+
+La Hipótesis 1 se prueba solo con las filas cuyo método principal es activo o pasivo; las filas del grupo Otros quedan fuera de esa comparación.
 
 **Hipótesis 1. Método y nota**
 
@@ -100,7 +102,7 @@ Este tipo de muestreo tiene dos consecuencias que se asumen desde el inicio:
 
 Para acotarlo, se reporta el perfil de la muestra (carrera, ciclo y rango de promedio) y se compara la composición por carrera con la tabla de matriculados de 2026-2.
 
-**Muestra de referencia:** con muestreo aleatorio simple, 95 % de confianza y ±5 % de error, se necesitarían n₀ = 384 personas, que con la corrección por población finita (N = 4,590) bajan a unas **355**. Como el muestreo es por conveniencia, este número es solo una referencia y no permite calcular márgenes de error.
+**Muestra de referencia:** con muestreo aleatorio simple, 95 % de confianza y ±5 % de error, se necesitarían n₀ = 384 personas (suponiendo p = 0.5, el caso más conservador), que con la corrección por población finita (N = 4,590) bajan a unas **355**. Como el muestreo es por conveniencia, este número es solo una referencia y no permite calcular márgenes de error.
 
 **Meta:** al menos **300 estudiantes** (idealmente 355 o más), lo que equivale a unas 600–900 filas estudiante × curso.
 
