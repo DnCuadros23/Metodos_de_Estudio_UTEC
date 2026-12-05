@@ -18,7 +18,7 @@ Como estudiante de UTEC, he visto en mi experiencia y en la de mis compañeros q
 
 Muchos estudiantes eligen cómo estudiar por costumbre o intuición, y descubren qué les funcionaba recién después de un mal resultado. La psicología educativa sí ha evaluado técnicas de estudio (Dunlosky et al., 2013), pero esa evidencia está dispersa, casi siempre en inglés, y no considera el contexto de una universidad peruana de ingeniería ni el uso actual de la IA.
 
-Este estudio aporta datos propios de estudiantes de UTEC, compara cursos candado y no candado, y distingue tipos de curso (programación, ciencias, humanidades). Los resultados se publicarán de forma abierta y agregada, para que estudiantes, en especial los de primeros ciclos, y docentes los usen como referencia.
+Este estudio aporta datos propios de estudiantes de UTEC, compara cursos candado y no candado, y distingue siete tipos de curso (programación, matemática, estadística y datos, ciencias básicas, ingeniería aplicada, gestión y humanidades). Los resultados se publicarán de forma abierta y agregada, para que estudiantes, en especial los de primeros ciclos, y docentes los usen como referencia.
 
 ## 2.2 Planificación
 
@@ -28,12 +28,12 @@ Este estudio aporta datos propios de estudiantes de UTEC, compara cursos candado
 
 ## 3.1 Objetivo general
 
-Analizar la relación entre los métodos de estudio que usan los estudiantes de UTEC y sus notas finales, según el tipo de curso (candado o no candado; programación, ciencias o humanidades), a partir de una encuesta propia, para ofrecer recomendaciones basadas en datos.
+Analizar la relación entre los métodos de estudio que usan los estudiantes de UTEC y sus notas finales, según el tipo de curso (candado o no candado; siete tipos de curso: programación, matemática, estadística y datos, ciencias básicas, ingeniería aplicada, gestión y humanidades), a partir de una encuesta propia, para ofrecer recomendaciones basadas en datos.
 
 ## 3.2 Objetivos específicos
 
 1.  Describir qué métodos de estudio usan con más frecuencia los estudiantes de UTEC, en general y por tipo de curso.
-2.  Comparar el uso de métodos entre cursos candado y no candado, y entre cursos de programación, ciencias y humanidades.
+2.  Comparar el uso de métodos entre cursos candado y no candado, y entre los siete tipos de curso (programación, matemática, estadística y datos, ciencias básicas, ingeniería aplicada, gestión y humanidades).
 3.  Estimar la asociación entre cada método y la nota final, controlando por horas de estudio, asistencia y anticipación al examen.
 4.  Evaluar si el método que el estudiante marca como principal coincide con lo que describe con sus palabras.
 
@@ -112,7 +112,7 @@ Para acotarlo, se reporta el perfil de la muestra (carrera, ciclo y rango de pro
 | `m_*` (14 métodos) | Explicativa principal | Binarias 0/1 | Son el objeto del estudio. Ver tabla 4.3.1. | Ver tabla 4.3.1 |
 | `metodo_principal` | Explicativa | Categórica | Identifica el método dominante cuando el estudiante marca varios. | — |
 | `candado` | Moderadora | Sí / No / No sé | Permite comparar si los métodos se asocian distinto a la nota cuando el curso tiene más consecuencias. | Definición propia (UTEC) |
-| `tipo_curso` | Moderadora | Categórica (asignada en la limpieza) | Distingue programación, ciencias y humanidades, porque cada tipo de curso exige habilidades distintas. | Definición propia; categorías PENDIENTES |
+| `tipo_curso` | Moderadora | Categórica (asignada en la limpieza) | Distingue siete tipos de curso (programación, matemática, estadística y datos, ciencias básicas, ingeniería aplicada, gestión y humanidades), porque cada tipo exige habilidades distintas. | Definición propia; se asigna con un diccionario editable |
 | `horas_semana` | Control | Ordinal (5 niveles) | Estudiar más horas puede subir la nota por sí solo. Si no se controla, ese efecto se atribuiría al método. | Credé y Kuncel (2008) |
 | `asistencia` | Control | Ordinal (5 niveles) | La asistencia es uno de los predictores más fuertes de la nota en la universidad. | Credé, Roch y Kieszczynka (2010) |
 | `inicio_estudio` | Control | Ordinal (5 niveles) | Mide la postergación. Postergar se asocia a peores notas, y además se cruza con la repetición espaciada. | Kim y Seo (2015); Cepeda et al. (2006) |
