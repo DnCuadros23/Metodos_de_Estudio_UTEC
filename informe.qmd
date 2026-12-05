@@ -32,10 +32,28 @@ Analizar la relación entre los métodos de estudio que usan los estudiantes de 
 
 ## 3.2 Objetivos específicos
 
-1. Describir qué métodos de estudio usan con más frecuencia los estudiantes de UTEC, en general y por tipo de curso.
-2. Comparar el uso de métodos entre cursos candado y no candado, y entre cursos de programación, ciencias y humanidades.
-3. Estimar la asociación entre cada método y la nota final, controlando por horas de estudio, asistencia y anticipación al examen.
-4. Evaluar si el método que el estudiante marca como principal coincide con lo que describe con sus palabras.
+1.  Describir qué métodos de estudio usan con más frecuencia los estudiantes de UTEC, en general y por tipo de curso.
+2.  Comparar el uso de métodos entre cursos candado y no candado, y entre cursos de programación, ciencias y humanidades.
+3.  Estimar la asociación entre cada método y la nota final, controlando por horas de estudio, asistencia y anticipación al examen.
+4.  Evaluar si el método que el estudiante marca como principal coincide con lo que describe con sus palabras.
+
+## 3.3 Hipótesis
+
+Se trabaja con un nivel de significancia de α = 0.05. Los métodos se agrupan según `metodo_principal`, apoyándose en Dunlosky et al. (2013):
+
+- **Activos:** recuerdo activo, ejercicios o exámenes pasados, estudio distribuido, flashcards, práctica intercalada y explicar con tus palabras.
+- **Pasivos:** relectura, subrayado, resúmenes y videos.
+- **Otros:** mapas mentales, estudio en grupo, IA y "solo la noche antes". Se analizan de forma exploratoria, sin hipótesis.
+
+**Hipótesis 1. Método y nota**
+
+- $H_{0,1}$: controlando por horas de estudio, asistencia y anticipación al examen, no hay diferencia en la nota final media entre quienes usan principalmente métodos activos y quienes usan métodos pasivos ($\beta_{activo} = 0$).
+- $H_{a,1}$: usar principalmente métodos activos se asocia a una nota final mayor ($\beta_{activo} > 0$).
+
+**Hipótesis 2. Cursos candado**
+
+- $H_{0,2}$: la asociación entre método activo y nota es la misma en cursos candado y no candado ($\beta_{activo \times candado} = 0$).
+- $H_{a,2}$: la asociación es mayor en cursos candado ($\beta_{activo \times candado} > 0$).
 
 # 4. Datos
 
@@ -45,10 +63,32 @@ La población objetivo son los **estudiantes de pregrado de UTEC, de 2.º ciclo 
 
 Se distinguen dos niveles:
 
-- **Unidad de observación:** el estudiante. Cada envío del formulario es un estudiante.
-- **Unidad de análisis:** la combinación **estudiante × curso**. Cada estudiante reporta entre 1 y 4 cursos, así que cada respuesta genera entre 1 y 4 filas en la base de datos.
+-   **Unidad de observación:** el estudiante. Cada envío del formulario es un estudiante.
+-   **Unidad de análisis:** la combinación **estudiante × curso**. Cada estudiante reporta entre 1 y 4 cursos, así que cada respuesta genera entre 1 y 4 filas en la base de datos.
 
-El tamaño de la población (total de estudiantes de UTEC por carrera y ciclo) está **PENDIENTE** de obtener de una fuente oficial. Ese dato es necesario para comparar la muestra con la población.
+En el período **2026-2** hay **4,590 estudiantes de pregrado matriculados** en UTEC (Universidad de Ingeniería y Tecnología [UTEC], s. f.). La población real es algo menor, porque se excluye a quienes están en 1.er ciclo y UTEC no publica ese desglose; por eso N = 4,590 se usa como cota superior.
+
+| Carrera (2026-2) | Matriculados | % |
+|---|---:|---:|
+| Ingeniería Mecatrónica | 828 | 18.0 |
+| Ciencia de la Computación | 803 | 17.5 |
+| Ingeniería Civil | 492 | 10.7 |
+| Ingeniería Industrial | 463 | 10.1 |
+| Bioingeniería | 415 | 9.0 |
+| Ingeniería Mecánica | 369 | 8.0 |
+| Administración y Negocios Digitales | 255 | 5.6 |
+| Ingeniería Química | 202 | 4.4 |
+| Ingeniería Electrónica | 182 | 4.0 |
+| Ingeniería Ambiental | 131 | 2.9 |
+| Ciencia de Datos | 130 | 2.8 |
+| Sistemas de Información | 98 | 2.1 |
+| Ingeniería de la Energía | 80 | 1.7 |
+| Ciberseguridad | 72 | 1.6 |
+| Ciencia de Datos e Inteligencia Artificial | 52 | 1.1 |
+| Business Analytics | 18 | 0.4 |
+| **Total** | **4,590** | **100** |
+
+: Estudiantes matriculados por carrera, 2026-2. Fuente: UTEC (s. f.).
 
 ## 4.2 Tipo de muestreo
 
@@ -56,17 +96,19 @@ El muestreo es **no probabilístico, por conveniencia, con difusión tipo bola d
 
 Este tipo de muestreo tiene dos consecuencias que se asumen desde el inicio:
 
-1. **Los resultados describen a quienes respondieron, no a toda UTEC.** No se calculan márgenes de error poblacionales.
-2. **Hay riesgo de sesgo de autoselección:** suelen responder más los estudiantes con mejores hábitos o más interés en el tema. Tener más respuestas mejora la precisión, pero no corrige este sesgo.
+1.  **Los resultados describen a quienes respondieron, no a toda UTEC.** No se calculan márgenes de error poblacionales.
+2.  **Hay riesgo de sesgo de autoselección:** suelen responder más los estudiantes con mejores hábitos o más interés en el tema. Tener más respuestas mejora la precisión, pero no corrige este sesgo.
 
-Para acotarlo, se reporta el perfil de la muestra (carrera, ciclo y rango de promedio) y, si se obtienen datos oficiales, se compara con la población.
+Para acotarlo, se reporta el perfil de la muestra (carrera, ciclo y rango de promedio) y se compara la composición por carrera con la tabla de matriculados de 2026-2.
 
-**Meta:** al menos **300 estudiantes**, lo que equivale a unas 600–900 filas estudiante × curso.
+**Muestra de referencia:** con muestreo aleatorio simple, 95 % de confianza y ±5 % de error, se necesitarían n₀ = 384 personas, que con la corrección por población finita (N = 4,590) bajan a unas **355**. Como el muestreo es por conveniencia, este número es solo una referencia y no permite calcular márgenes de error.
+
+**Meta:** al menos **300 estudiantes** (idealmente 355 o más), lo que equivale a unas 600–900 filas estudiante × curso.
 
 ## 4.3 Variables y justificación
 
 | Variable | Rol | Tipo | Por qué se incluye | Fuente |
-|---|---|---|---|---|
+|----|----|----|----|----|
 | `nota_final` | Respuesta (Y) | Numérica, 0–20 | Es el resultado que se quiere explicar. Es autorreportada: las notas autorreportadas suelen correlacionar alto con las reales, pero con sesgo hacia arriba, sobre todo en estudiantes de notas bajas. | Kuncel, Credé y Thomas (2005) |
 | `m_*` (14 métodos) | Explicativa principal | Binarias 0/1 | Son el objeto del estudio. Ver tabla 4.3.1. | Ver tabla 4.3.1 |
 | `metodo_principal` | Explicativa | Categórica | Identifica el método dominante cuando el estudiante marca varios. | — |
@@ -88,7 +130,7 @@ Para acotarlo, se reporta el perfil de la muestra (carrera, ciclo y rango de pro
 La revisión de Dunlosky et al. (2013) evaluó 10 técnicas de estudio. Esta encuesta usa 14 categorías: algunas corresponden directamente a esa revisión, otras se respaldan en otras fuentes, y las demás son **categorías propias** que se incluyen porque son comunes entre estudiantes, aunque no tengan una evaluación equivalente.
 
 | Código | Método | Respaldo |
-|---|---|---|
+|----|----|----|
 | `m_recuerdo` | Recuerdo activo | Dunlosky et al. (2013): práctica con pruebas, utilidad alta |
 | `m_practica` | Ejercicios o exámenes pasados | Dunlosky et al. (2013): práctica con pruebas, utilidad alta |
 | `m_flashcards` | Flashcards | Dunlosky et al. (2013): forma de práctica con pruebas |
@@ -106,13 +148,13 @@ La revisión de Dunlosky et al. (2013) evaluó 10 técnicas de estudio. Esta enc
 
 ## 4.4 Tratamiento de los datos
 
-- **Anonimato:** no se pide nombre, correo ni código de alumno.
-- **Consentimiento:** la primera pregunta pide aceptar. Si el estudiante no acepta, la encuesta termina.
-- **Almacenamiento:** las respuestas individuales se guardan solo de forma local y **no se publican**. El repositorio contiene código y resultados agregados.
-- **Publicación:** solo resultados agregados. No se reporta ningún grupo con menos de 5 personas, para evitar que alguien pueda ser identificado por su combinación de carrera, ciclo y curso.
-- **Reestructuración:** el formulario entrega una fila por estudiante con hasta 4 bloques de curso. Se transforma a una fila por estudiante × curso.
-- **Variables derivadas:** `candado` se asigna con una lista oficial de cursos cuando sea posible (y se usa la respuesta del estudiante solo si no hay lista). `tipo_curso` se asigna con una regla documentada según el nombre del curso.
-- **Piloto:** las primeras respuestas se usan como piloto para probar el formulario y el código, y no entran en el análisis final.
+-   **Anonimato:** no se pide nombre, correo ni código de alumno.
+-   **Consentimiento:** la primera pregunta pide aceptar. Si el estudiante no acepta, la encuesta termina.
+-   **Almacenamiento:** las respuestas individuales se guardan solo de forma local y **no se publican**. El repositorio contiene código y resultados agregados.
+-   **Publicación:** solo resultados agregados. No se reporta ningún grupo con menos de 5 personas, para evitar que alguien pueda ser identificado por su combinación de carrera, ciclo y curso.
+-   **Reestructuración:** el formulario entrega una fila por estudiante con hasta 4 bloques de curso. Se transforma a una fila por estudiante × curso.
+-   **Variables derivadas:** `candado` se asigna con una lista oficial de cursos cuando sea posible (y se usa la respuesta del estudiante solo si no hay lista). `tipo_curso` se asigna con una regla documentada según el nombre del curso.
+-   **Piloto:** las primeras respuestas se usan como piloto para probar el formulario y el código, y no entran en el análisis final.
 
 # 5. Limpieza
 
@@ -159,3 +201,5 @@ Kuncel, N. R., Credé, M., & Thomas, L. L. (2005). The validity of self-reported
 Nesbit, J. C., & Adesope, O. O. (2006). Learning with concept and knowledge maps: A meta-analysis. *Review of Educational Research, 76*(3), 413–448.
 
 Springer, L., Stanne, M. E., & Donovan, S. S. (1999). Effects of small-group learning on undergraduates in science, mathematics, engineering, and technology: A meta-analysis. *Review of Educational Research, 69*(1), 21–51.
+
+Universidad de Ingeniería y Tecnología (UTEC). (s. f.). *Número de postulantes, ingresantes, matriculados y egresados* [Portal de transparencia].

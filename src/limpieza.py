@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from tipo_curso import asignar_tipo
+
 RAIZ = Path(__file__).resolve().parent.parent
 
 # --- Diccionario editable de nombres de curso (clave en minúsculas, sin espacios extra) ---
@@ -103,6 +105,7 @@ def a_largo(df):
                 "n_curso": i,
                 "curso": normalizar_curso(curso),
             }
+            reg["tipo_curso"] = asignar_tipo(reg["curso"])
             for campo in ["candado", "primera_vez", "horas", "asistencia", "inicio",
                           "metodo_principal", "aprendizaje"]:
                 reg[campo] = fila[f"c{i}_{campo}"]
@@ -143,6 +146,11 @@ def main():
     for cod in METODOS:
         print(f"  {cod}: {int(largo[cod].sum())}")
     marcadas = largo[largo["flag_incoherente"] == 1]
+    print("Tipo de curso:")
+    print(largo["tipo_curso"].value_counts().to_string())
+    por_revisar = sorted(largo.loc[largo["tipo_curso"] == "Revisar", "curso"].unique())
+    if por_revisar:
+        print(f"Cursos por clasificar a mano: {por_revisar}")
     print(f"Filas marcadas como incoherentes: {len(marcadas)}")
     if len(marcadas):
         print(marcadas[["id_estudiante", "curso"]].to_string(index=False))
