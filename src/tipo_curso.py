@@ -17,24 +17,30 @@ TIPOS = {
         "Base de Datos", "Base de Datos 1", "Base de Datos 2",
         "Desarrollo Basado en Plataformas", "Arquitectura de Computadoras",
         "Cloud Computing", "Sistemas Operativos", "Redes", "Ingeniería de Software",
-        "Machine Learning", "Introducción a la Ciencia de Datos",
-        "Análisis Computacional de Datos",
     ],
-    # Ciencias: matemática, estadística, ciencias básicas e ingeniería aplicada.
-    "ciencias": [
+    "matematica": [
         "Cálculo de una variable", "Cálculo vectorial", "Álgebra lineal",
         "Ecuaciones Diferenciales", "Ecuaciones Diferenciales Ordinarias",
         "Matemáticas discretas", "Métodos numéricos", "Optimización",
+    ],
+    "estadistica_datos": [
         "Estadística", "Estadística y Probabilidades", "Estadística II",
+        "Introducción a la Ciencia de Datos", "Análisis Computacional de Datos",
+        "Machine Learning",
+    ],
+    "ciencias": [
         "Física I", "Física II", "Óptica y Ondas", "Química general", "Biología",
+    ],
+    "ingenieria": [
         "Circuitos eléctricos", "Electrónica analógica", "Electrónica digital",
         "Analógicos", "Termodinámica", "Estática", "Mecánica de materiales", "Control",
     ],
-    # Humanidades: formación general y gestión / negocios.
-    "humanidades": [
-        "Perú", "Economía", "HACKS", "Comunicación", "Arte y Tecnología", "Ética",
+    "gestion": [
         "Empresa y Consumidor", "Finanzas", "Evaluación Financiera de Proyectos",
         "Contabilidad", "Marketing",
+    ],
+    "humanidades": [
+        "Perú", "Economía", "HACKS", "Comunicación", "Arte y Tecnología", "Ética",
     ],
 }
 
