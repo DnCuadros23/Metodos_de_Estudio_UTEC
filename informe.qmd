@@ -10,7 +10,7 @@ format:
 
 # 1. Motivación
 
-Como estudiante de UTEC, he visto en mi experiencia y en la de mis compañeros que muchas veces estudiamos sin saber qué técnica funciona mejor para cada tipo de curso. Esto pesa aún más en los cursos candado, donde aprobar depende de pocas evaluaciones y desaprobar retrasa los cursos siguientes. Este proyecto nace de querer responder con datos reales una pregunta que todos nos hacemos: ¿cómo conviene estudiar cada curso? Los resultados pueden servir sobre todo a quienes recién ingresan o aún buscan su forma de estudiar.
+Como estudiante de UTEC, he visto en mi experiencia y en la de mis compañeros que muchas veces estudiamos sin saber qué técnica funciona mejor para cada tipo de curso. Esto pesa aún más en los cursos candado, donde hay que aprobar por separado la teoría y el laboratorio, sin que una nota compense a la otra. Este proyecto nace de querer responder con datos reales una pregunta que todos nos hacemos: ¿cómo conviene estudiar cada curso? Los resultados pueden servir sobre todo a quienes recién ingresan o aún buscan su forma de estudiar.
 
 # 2. Introducción
 
@@ -113,7 +113,7 @@ Para acotarlo, se reporta el perfil de la muestra (carrera, ciclo y rango de pro
 | `nota_final` | Respuesta (Y) | Numérica, 0–20 | Es el resultado que se quiere explicar. Es autorreportada: las notas autorreportadas suelen correlacionar alto con las reales, pero con sesgo hacia arriba, sobre todo en estudiantes de notas bajas. | Kuncel, Credé y Thomas (2005) |
 | `m_*` (14 métodos) | Explicativa principal | Binarias 0/1 | Son el objeto del estudio. Ver tabla 4.3.1. | Ver tabla 4.3.1 |
 | `metodo_principal` | Explicativa | Categórica | Identifica el método dominante cuando el estudiante marca varios. | — |
-| `candado` | Moderadora | Sí / No / No sé | Permite comparar si los métodos se asocian distinto a la nota cuando el curso tiene más consecuencias. | Definición propia (UTEC) |
+| `candado` | Moderadora | Sí / No / No sé | Curso candado: aquel en que se deben aprobar por separado la teoría y el laboratorio (promedio ponderado de cada componente ≥ 10.5), además del promedio final ≥ 10.5. Permite comparar si los métodos se asocian distinto a la nota en estos cursos. | Definición UTEC |
 | `tipo_curso` | Moderadora | Categórica (asignada en la limpieza) | Distingue siete tipos de curso (programación, matemática, estadística y datos, ciencias básicas, ingeniería aplicada, gestión y humanidades), porque cada tipo exige habilidades distintas. | Definición propia; se asigna con un diccionario editable |
 | `horas_semana` | Control | Ordinal (5 niveles) | Estudiar más horas puede subir la nota por sí solo. Si no se controla, ese efecto se atribuiría al método. | Credé y Kuncel (2008) |
 | `asistencia` | Control | Ordinal (5 niveles) | La asistencia es uno de los predictores más fuertes de la nota en la universidad. | Credé, Roch y Kieszczynka (2010) |
@@ -154,7 +154,7 @@ La revisión de Dunlosky et al. (2013) evaluó 10 técnicas de estudio. Esta enc
 -   **Almacenamiento:** las respuestas individuales se guardan solo de forma local y **no se publican**. El repositorio contiene código y resultados agregados.
 -   **Publicación:** solo resultados agregados. No se reporta ningún grupo con menos de 5 personas, para evitar que alguien pueda ser identificado por su combinación de carrera, ciclo y curso.
 -   **Reestructuración:** el formulario entrega una fila por estudiante con hasta 4 bloques de curso. Se transforma a una fila por estudiante × curso.
--   **Variables derivadas:** `candado` se asigna con una lista oficial de cursos cuando sea posible (y se usa la respuesta del estudiante solo si no hay lista). `tipo_curso` se asigna con una regla documentada según el nombre del curso.
+-   **Variables derivadas:** `candado`: se usa la respuesta del estudiante. Para los 15 cursos más reportados se verifica con el sílabo; si el estudiante responde "No sé", se asigna según el sílabo. `tipo_curso` se asigna con una regla documentada según el nombre del curso.
 -   **Piloto:** las primeras respuestas se usan como piloto para probar el formulario y el código, y no entran en el análisis final.
 
 # 5. Limpieza

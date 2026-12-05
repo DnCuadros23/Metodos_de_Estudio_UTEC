@@ -2372,7 +2372,7 @@ window.Quarto = {
 
 <section id="motivación" class="level1">
 <h1>1. Motivación</h1>
-<p>Como estudiante de UTEC, he visto en mi experiencia y en la de mis compañeros que muchas veces estudiamos sin saber qué técnica funciona mejor para cada tipo de curso. Esto pesa aún más en los cursos candado, donde aprobar depende de pocas evaluaciones y desaprobar retrasa los cursos siguientes. Este proyecto nace de querer responder con datos reales una pregunta que todos nos hacemos: ¿cómo conviene estudiar cada curso? Los resultados pueden servir sobre todo a quienes recién ingresan o aún buscan su forma de estudiar.</p>
+<p>Como estudiante de UTEC, he visto en mi experiencia y en la de mis compañeros que muchas veces estudiamos sin saber qué técnica funciona mejor para cada tipo de curso. Esto pesa aún más en los cursos candado, donde hay que aprobar por separado la teoría y el laboratorio, sin que una nota compense a la otra. Este proyecto nace de querer responder con datos reales una pregunta que todos nos hacemos: ¿cómo conviene estudiar cada curso? Los resultados pueden servir sobre todo a quienes recién ingresan o aún buscan su forma de estudiar.</p>
 </section>
 <section id="introducción" class="level1">
 <h1>2. Introducción</h1>
@@ -2583,8 +2583,8 @@ window.Quarto = {
 <td><code>candado</code></td>
 <td>Moderadora</td>
 <td>Sí / No / No sé</td>
-<td>Permite comparar si los métodos se asocian distinto a la nota cuando el curso tiene más consecuencias.</td>
-<td>Definición propia (UTEC)</td>
+<td>Curso candado: aquel en que se deben aprobar por separado la teoría y el laboratorio (promedio ponderado de cada componente ≥ 10.5), además del promedio final ≥ 10.5. Permite comparar si los métodos se asocian distinto a la nota en estos cursos.</td>
+<td>Definición UTEC</td>
 </tr>
 <tr class="odd">
 <td><code>tipo_curso</code></td>
@@ -2764,7 +2764,7 @@ window.Quarto = {
 <li><strong>Almacenamiento:</strong> las respuestas individuales se guardan solo de forma local y <strong>no se publican</strong>. El repositorio contiene código y resultados agregados.</li>
 <li><strong>Publicación:</strong> solo resultados agregados. No se reporta ningún grupo con menos de 5 personas, para evitar que alguien pueda ser identificado por su combinación de carrera, ciclo y curso.</li>
 <li><strong>Reestructuración:</strong> el formulario entrega una fila por estudiante con hasta 4 bloques de curso. Se transforma a una fila por estudiante × curso.</li>
-<li><strong>Variables derivadas:</strong> <code>candado</code> se asigna con una lista oficial de cursos cuando sea posible (y se usa la respuesta del estudiante solo si no hay lista). <code>tipo_curso</code> se asigna con una regla documentada según el nombre del curso.</li>
+<li><strong>Variables derivadas:</strong> <code>candado</code>: se usa la respuesta del estudiante. Para los 15 cursos más reportados se verifica con el sílabo; si el estudiante responde “No sé”, se asigna según el sílabo. <code>tipo_curso</code> se asigna con una regla documentada según el nombre del curso.</li>
 <li><strong>Piloto:</strong> las primeras respuestas se usan como piloto para probar el formulario y el código, y no entran en el análisis final.</li>
 </ul>
 </section>
