@@ -79,16 +79,15 @@ En el período **2026-2** hay **4,590 estudiantes de pregrado matriculados** en 
 | Administración y Negocios Digitales | 255 | 5.6 |
 | Ingeniería Química | 202 | 4.4 |
 | Ingeniería Electrónica | 182 | 4.0 |
+| Ciencia de Datos e Inteligencia Artificial | 182 | 4.0 |
 | Ingeniería Ambiental | 131 | 2.9 |
-| Ciencia de Datos | 130 | 2.8 |
 | Sistemas de Información | 98 | 2.1 |
 | Ingeniería de la Energía | 80 | 1.7 |
 | Ciberseguridad | 72 | 1.6 |
-| Ciencia de Datos e Inteligencia Artificial | 52 | 1.1 |
 | Business Analytics | 18 | 0.4 |
 | **Total** | **4,590** | **100** |
 
-: Estudiantes matriculados por carrera, 2026-2. Fuente: UTEC (s. f.).
+: Estudiantes matriculados por carrera, 2026-2. Fuente: UTEC (s. f.). Ciencia de Datos (130) y Ciencia de Datos e Inteligencia Artificial (52) son la misma carrera y se suman. Física y Administración y Negocios Sostenibles también existen en UTEC, pero no figuran en las cifras de 2026-2, posiblemente porque aún no tienen matriculados.
 
 ## 4.2 Tipo de muestreo
 
@@ -202,4 +201,4 @@ Nesbit, J. C., & Adesope, O. O. (2006). Learning with concept and knowledge maps
 
 Springer, L., Stanne, M. E., & Donovan, S. S. (1999). Effects of small-group learning on undergraduates in science, mathematics, engineering, and technology: A meta-analysis. *Review of Educational Research, 69*(1), 21–51.
 
-Universidad de Ingeniería y Tecnología (UTEC). (s. f.). *Número de postulantes, ingresantes, matriculados y egresados* [Portal de transparencia].
+Universidad de Ingeniería y Tecnología (UTEC). (s. f.). *Número de postulantes, ingresantes, matriculados y egresados* [Portal de transparencia]. https://utec.edu.pe/transparencia
